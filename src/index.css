@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+@theme {
+  /* Palette — "midnight love letter" */
+  --color-ink: #1B1533;          /* deep midnight background */
+  --color-velvet: #2E2150;       /* card / secondary surface */
+  --color-velvet-light: #3B2C66;
+  --color-gold: #E8C77E;         /* champagne gold accent */
+  --color-gold-soft: #F3DDA6;
+  --color-blush: #F2A9A0;        /* blush rose accent */
+  --color-parchment: #FBF6EC;    /* warm off-white text */
+  --color-ash: #B9AFCF;          /* muted lavender-grey text */
+
+  --font-display: "Fraunces", "Georgia", serif;
+  --font-body: "Manrope", "Segoe UI", sans-serif;
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  background: var(--color-ink);
+  color: var(--color-parchment);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Respect reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+@keyframes drift-up {
+  0% {
+    transform: translateY(0) translateX(0) scale(1);
+    opacity: 0;
+  }
+  10% { opacity: 0.9; }
+  100% {
+    transform: translateY(-120vh) translateX(var(--drift-x, 20px)) scale(0.6);
+    opacity: 0;
+  }
+}
+
+@keyframes seal-crack {
+  0% { transform: scale(1) rotate(0deg); }
+  50% { transform: scale(1.15) rotate(-8deg); }
+  100% { transform: scale(0) rotate(20deg); opacity: 0; }
+}
+
+@keyframes envelope-open {
+  0% { transform: rotateX(0deg); }
+  100% { transform: rotateX(-180deg); }
+}
+
+@keyframes card-rise {
+  0% { transform: translateY(24px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes gentle-glow {
+  0%, 100% { box-shadow: 0 0 24px 2px rgba(232, 199, 126, 0.35); }
+  50% { box-shadow: 0 0 38px 6px rgba(232, 199, 126, 0.55); }
+}
+
+@keyframes fall {
+  0% { transform: translateY(-10vh) rotate(0deg); opacity: 0; }
+  10% { opacity: 1; }
+  100% { transform: translateY(110vh) rotate(360deg); opacity: 0.9; }
+}
